@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Умови. Умовні оператори</title>
+</head>
+<body>
+  <h1>Умови. Умовні оператори.</h1>
+
+  <p>
+    Булеві (логічні) вирази - інструкції, що мають лише два можливі значення:
+    <code>true</code> (істина) та <code>false</code> (хиба). Такі вирази поділяються на
+  </p>
+
+  <ul>
+    <li>Порівняння (рівність та нерівність)</li>
+    <li>Відношення (більше-менше)</li>
+  </ul>
+
+  <h2>Порівняння</h2>
+  <p>Порівняння передбачають 4 оператори:</p>
+
+  <ol>
+    <li>
+      <code>==</code> - рівність (несувора рівність): операнди вважаються рівними, якщо вони рівні в якомусь перетворенні:<br>
+      <code>2 == 2</code> повертає <code>true</code><br>
+      <code>2 == '2'</code> повертає <code>true</code><br>
+      <code>2 == 3</code> повертає <code>false</code><br>
+      <code>0 == ""</code> повертає <code>true</code><br>
+      <code>1 == true</code> повертає <code>true</code>
+    </li>
+    <li>
+      <code>===</code> - сувора рівність: операнди вважаються рівними, якщо вони рівні та мають однаковий тип:<br>
+      <code>2 === 2</code> повертає <code>true</code><br>
+      <code>'2' === "2"</code> повертає <code>true</code><br>
+      <code>2 === '2'</code> повертає <code>false</code><br>
+      <code>2 === 3</code> повертає <code>false</code><br>
+      <code>0 === ""</code> повертає <code>false</code><br>
+      <code>1 === true</code> повертає <code>false</code>
+    </li>
+    <li>
+      <code>!=</code> - нерівність (несувора) - протилежний оператор до <code>==</code>
+    </li>
+    <li>
+      <code>!==</code> - нерівність (сувора) - протилежний оператор до <code>===</code>
+    </li>
+  </ol>
+
+  <h2>Відношення</h2>
+  <p>Всі відношення порівнюють за суворим принципом і також мають 4 оператори:</p>
+
+  <ol>
+    <li>
+      <code>&lt;</code> - менше<br>
+      <code>2 &lt; 2</code> повертає <code>false</code><br>
+      <code>2 &lt; 3</code> повертає <code>true</code>
+    </li>
+    <li>
+      <code>&lt;=</code> - менше-рівно<br>
+      <code>2 &lt;= 2</code> повертає <code>true</code><br>
+      <code>2 &lt;= 3</code> повертає <code>true</code>
+    </li>
+    <li>
+      <code>&gt;</code> - більше<br>
+      <code>2 &gt; 2</code> повертає <code>false</code><br>
+      <code>3 &gt; 2</code> повертає <code>true</code>
+    </li>
+    <li>
+      <code>&gt;=</code> - більше-рівно<br>
+      <code>2 &gt;= 2</code> повертає <code>true</code><br>
+      <code>3 &gt;= 2</code> повертає <code>true</code>
+    </li>
+  </ol>
+
+  <h2>Сполучники умов (логічні оператори)</h2>
+  <p>Сполучники виразів дозволяють перевірити декілька умов та встановити спільний результат</p>
+
+  <ul>
+    <li>
+      <code>&amp;&amp;</code> - AND (логічне "ТА") - умови мають виконуватись усі разом, якщо хоча б одна умова є хибною, той весь результат вважається хибним. Може сполучати довільну кількість умов.
+    </li>
+    <li>
+      <code>||</code> - OR (логічне "АБО") - умови мають є істинним якщо одна з умов є істинною. Також може сполучати довільну кількість умов
+    </li>
+    <li>
+      <code>!</code> - NOT (логічне "НЕ") - змінює істинність умови на протилежний. Діє на один вираз
+    </li>
+  </ul>
+
+  <h2>Умовний оператор(if)</h2>
+  <p>
+    Умовний оператор <code>if</code> дозволяє виконати певний блок коду лише за умови, що деякий вираз є істинним.
+    <code>if (умова) {код}</code> Або виконати один з блоків коду залежно від істинності умови:
+    <code>if (умова) {код1} else {код2}</code>. Умовні оператори можуть вкладатись один в інший, утворюючи більш складні розгалуження кодів.
+  </p>
+
+  <button id="checkPasswordBtn">Перевірити пароль</button>
+  <button id="medicalDiagBtn">Медична діагностика</button>
+  <button id="coolerSpeedBtn">Швидкість кулера</button>
+
+  <script>
+    document.getElementById("checkPasswordBtn").addEventListener("click", function () {
+      const password = prompt("Введіть пароль:");
+      if (password === null) return;
+
+      if (password === "1234") {
+        alert("Пароль вірний!");
+      } else {
+        alert("Невірний пароль!");
+      }
+    });
+
+    document.getElementById("medicalDiagBtn").addEventListener("click", function () {
+      const tempInput = prompt("Введіть температуру тіла (°C):");
+      if (tempInput === null) return;
+
+      const temp = parseFloat(tempInput.replace(",", "."));
+      if (Number.isNaN(temp)) {
+        alert("Будь ласка, введіть коректне число.");
+        return;
+      }
+
+      if (temp >= 37.5) {
+        alert("У вас надвисока температура.");
+      } else if (temp >= 36.0) {
+        alert("Температура в межах норми.");
+      } else {
+        alert("Температура знижена.");
+      }
+    });
+
+    document.getElementById("coolerSpeedBtn").addEventListener("click", function () {
+      const tempInput = prompt("Введіть температуру процесора (°C):");
+      if (tempInput === null) return;
+
+      const temp = parseFloat(tempInput.replace(",", "."));
+      if (Number.isNaN(temp)) {
+        alert("Будь ласка, введіть коректне число.");
+        return;
+      }
+
+      if (temp < 50) {
+        alert("Охолодження не потрібне.");
+      } else if (temp >= 50 && temp < 65) {
+        alert("Тихе охолодження (мала швидкість).");
+      } else if (temp >= 65 && temp < 75) {
+        alert("Середнє охолодження.");
+      } else if (temp >= 75 && temp <= 90) {
+        alert("Інтенсивне охолодження.");
+      } else {
+        alert("Вимикання від живлення.");
+      }
+    });
+  </script>
+</body>
+</html>
